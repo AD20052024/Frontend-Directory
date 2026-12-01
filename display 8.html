@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 8 - Submitted Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Submitted Details</h2>
+    <p class="subtitle">Information received from the form page</p>
+
+    <table id="details"></table>
+
+    <a class="back" href="form.html">&larr; Back to Form</a>
+</div>
+
+<script>
+    // read the values sent from form.html
+    var params = new URLSearchParams(window.location.search);
+
+    var fields = [
+        ["Name", "name"],
+        ["Gender", "gender"],
+        ["Mobile Number", "mobile"],
+        ["Mail ID", "email"],
+        ["City", "city"],
+        ["State", "state"],
+        ["Country", "country"]
+    ];
+
+    var table = document.getElementById("details");
+    fields.forEach(function (f) {
+        var row = table.insertRow();
+        row.insertCell().textContent = f[0];
+        row.insertCell().textContent = params.get(f[1]) || "-";
+    });
+</script>
+
+</body>
+</html>
